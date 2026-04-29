@@ -1,58 +1,100 @@
-# API com integração de IA
-### Objetivo
-Criar uma API simples que:
-	1.	Analisa um texto de entrada.
-	2.	Retorna estatísticas básicas.
-	3.	Integra com uma API pública de IA para detectar sentimento.
+# Text Analysis API
 
-### Requisitos obrigatórios
-Crie um endpoint POST /analyze-text que receba um JSON com o seguinte formato:
+API REST para análisis de textos, detección de sentimientos y análisis de frecuencia de palabras.
+
+## Descripción
+
+API desarrollada con FastAPI que proporciona:
+- Conteo de palabras
+- Palabras más frecuentes (top 5)
+- Análisis de sentimiento
+- Búsqueda de términos en análisis anteriores
+
+## Requisitos
+
+- Python 3.8+
+- pip
+
+## Instalación
+
+```bash
+git clone <repositorio>
+cd prueba2-coodesh
+python -m venv .venv
 ```
+
+Activar ambiente virtual:
+
+Windows (CMD):
+```cmd
+.venv\Scripts\activate.bat
+```
+
+Instalar dependencias:
+```bash
+pip install -r requirements.txt
+```
+
+## Ejecución
+
+```bash
+uvicorn main:app --reload
+```
+
+La API estará disponible en `http://localhost:8000`
+
+Documentación interactiva: `http://localhost:8000/docs`
+
+## Endpoints
+
+### GET `/`
+Mensaje de bienvenida.
+
+### POST `/analyze-text`
+Analiza un texto.
+
+**Entrada:**
+```json
 {
-  "text": "Seu texto livre aqui..."
+  "text": "Tu texto aquí"
 }
 ```
-A resposta da API deve conter:
-- A contagem total de palavras.
-- As 5 palavras mais frequentes (ignorando stopwords, se possível).
-- Um resumo de sentimento do texto, utilizando alguma API pública de IA como:
-  - OpenAI (ex: `gpt-3.5-turbo` ou `gpt-4`)
-  - Claude (Anthropic)
-  - Hugging Face (ex: `distilbert-base-uncased-finetuned-sst-2-english`)
 
-### Opcional
-Adicionar um endpoint GET /search-term?term=... que retorne:
-- Se o termo informado foi encontrado na última análise.
-- Pode manter o histórico em cache/memória ou SQLite.
+**Salida:**
+```json
+{
+  "total_words": 3,
+  "top_5_words": {"texto": 1, "tu": 1},
+  "sentiment": "neutral"
+}
+```
 
-### Tecnologias sugeridas
-- Linguagens: Node.js ou Python
-- Frameworks: Express, FastAPI, Django ou similar
-- Armazenamento: pode usar cache em memória, JSON local ou SQLite
-- Outras boas práticas:
-- Organização do código
-- Tratamento de erros
-- Uso de status codes HTTP adequados
-- Documentação simples (ex: Swagger ou README)
+### GET `/search-term`
+Busca un término en el último análisis.
 
-## Readme do Repositório
+**Parámetro:** `term=palabra`
 
-- Deve conter o título do projeto
-- Uma descrição sobre o projeto em frase
-- Deve conter uma lista com linguagem, framework e/ou tecnologias usadas
-- Como instalar e usar o projeto (instruções)
-- Não esqueça o [.gitignore](https://www.toptal.com/developers/gitignore)
-- Se está usando github pessoal, referencie que é um challenge by coodesh:  
+**Salida:**
+```json
+{
+  "term": "palabra",
+  "found_in_last_analysis": true
+}
+```
 
->  This is a challenge by [Coodesh](https://coodesh.com/)
+## Solución de problemas
 
-## Finalização e Instruções para a Apresentação
+**Puerto 8000 ocupado:**
+```bash
+uvicorn main:app --port 8001 --reload
+```
 
-1. Adicione o link do repositório com a sua solução no teste
-2. Verifique se o Readme está bom e faça o commit final em seu repositório;
-3. Envie e aguarde as instruções para seguir. Caso o teste tenha apresentação de vídeo, dentro da tela de entrega será possível gravar após adicionar o link do repositório. Sucesso e boa sorte. =)
+**Dependencias con error:**
+```bash
+pip install --upgrade -r requirements.txt
+```
 
-
-## Suporte
-
-Para tirar dúvidas sobre o processo envie uma mensagem diretamente a um especialista no chat da plataforma. 
+**TextBlob necesita datos:**
+```bash
+python -m textblob.download_corpora
+```
